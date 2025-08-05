@@ -1,0 +1,23 @@
+# k8s-labs-todo-list-manifests/todo-list-application.yaml
+        apiVersion: argoproj.io/v1alpha1
+        kind: Application
+        metadata:
+          name: todo-list
+          namespace: argocd
+        spec:
+          project: default
+          source:
+            repoURL: 'https://github.com/[내 GitHub 계정]/k8s-labs-v1.git' # App Repo 주소
+            targetRevision: 'main'
+            path: 'apps/todo-list/backend/helm/todo-list-chart'       # App Repo 내의 Helm 차트 경로
+            helm:
+              parameters:
+                - name: 'image.tag'
+                  value: 'initial' # CI 파이프라인이 이 값을 업데이트할 예정
+          destination:
+            server: 'https://kubernetes.default.svc'
+            namespace: 'default'
+          syncPolicy:
+            automated:
+              prune: true
+              selfHeal: true
