@@ -7,7 +7,7 @@
         spec:
           project: default
           source:
-            repoURL: 'https://github.com/[내 GitHub 계정]/k8s-labs-v1.git' # App Repo 주소
+            repoURL: 'https://github.com/namung08/k8s-labs-v1.git' # App Repo 주소
             targetRevision: 'main'
             path: 'apps/todo-list/backend/helm/todo-list-chart'       # App Repo 내의 Helm 차트 경로
             helm:
